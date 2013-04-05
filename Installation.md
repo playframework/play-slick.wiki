@@ -1,5 +1,3 @@
-##Installation 
-
 In your application, add this configuration to the `project/Build.scala` file :
 
 ```scala
