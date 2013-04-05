@@ -1,4 +1,4 @@
 Welcome to the play-slick wiki!
 
- * [Installation](installation)
- * [Usage](usage)
+ * [Installation](wiki/installation)
+ * [Usage](wiki/usage)
