@@ -37,7 +37,7 @@ Using `import play.api.db.slick.Config.driver.simple.`_ will import the driver d
 
 Here is a configuration example for the default database : 
 
-```
+```conf
 db.default.driver=org.h2.Driver
 db.default.url="jdbc:h2:mem:play"
 db.default.user=sa
@@ -94,7 +94,7 @@ This will load the "mydb" database configuration (datasource and driver) from ap
 
 Here is a configuration example for "mydb" : 
 
-```
+```conf
 db.mydb.driver=com.mysql.jdbc.Driver
 db.mydb.url="mysql://root:secret@localhost/myDatabase"
 ```
@@ -103,7 +103,7 @@ If you just want the default database settings :
 
 ```scala
 val dao = new DAO(DB.driver(play.api.Play.current))
-```    
+```
 
 In your `application.conf` you can now do: `slick.default="models.current.*"`
 
