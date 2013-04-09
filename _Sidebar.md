@@ -2,4 +2,4 @@
 * [[Usage]]
 * Advanced concepts
     * [[Using multiple drivers]]
-    * [[Separating concerns]]
+    * [[Keeping tables separated]]
