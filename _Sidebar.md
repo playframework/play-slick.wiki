@@ -1,5 +1,5 @@
-* [[Installation]] - Installation
-* [[Usage]] - Usage
+* [[Installation]]
+* [[Usage]]
 * Advanced concepts
-    * [[Using multiple drivers]] - Using multiple drivers
-    * [[Separating concerns]] - Separating concerns
+    * [[Using multiple drivers]]
+    * [[Separating concerns]]
