@@ -3,29 +3,13 @@ In your application, add this configuration to the `project/Build.scala` file :
 ```scala
 val appDependencies = Seq(
   //your dependencies
-  "com.typesafe" % "play-slick_2.10" % "0.3.1" 
+  "com.typesafe" %% "play-slick" % "0.3.2-SNAPSHOT" 
 )
 
  val main = play.Project(appName, appVersion, appDependencies).settings(
   //your settings
-  resolvers += Resolver.url("github repo for play-slick", url("http://loicdescotte.github.com/releases/"))(Resolver.ivyStylePatterns)
-) 
+    resolvers += "Sonatype SNAPSHOTS" at "https://oss.sonatype.org/content/repositories/snapshots") 
 ```
+
+Note that only Play 2.1.1 is supported.
   
-### How to always use the master
-
-Alternatively, you can use the master snapshots instead of a fixed release. In the `project/Build.scala` file, add :
-
-```scala
-.dependsOn(RootProject( uri("git://github.com/freekh/play-slick.git") ))
-```
-
-to your `play.Project`
-
-Example :
-
-```scala
-val main = play.Project(appName, appVersion, appDependencies).settings(
-  //your settings      
- ).dependsOn(RootProject( uri("git://github.com/freekh/play-slick.git") ))
-```
