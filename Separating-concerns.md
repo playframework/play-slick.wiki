@@ -1,6 +1,10 @@
-As your application grows there will be a need to separate business logic from the 
+As your application grows there will be a need to separate business logic from the database.
+Below is a pattern that will help you do this.
 
-Here is an example of another way to avoid having (implicit session: Session) on your methods:
+There will be 2 reasons you would like to use this pattern:
+* extract the database specific logic from the business logic
+* keeping the code more succinct by avoiding (implicit session: Session) on all methods requiring a session (i.e. database calls)
+
 
  ```scala
 //utils.scala:
@@ -39,11 +43,11 @@ DB.withSession{ implicit session => //or withTransaction if there are multiple o
 ```
 
 The pros:
-- no runtime errors if there is a missing session
-- no (implicit session: Session) on all methods
-- an arguably clean way of separating the definition of the table in DB and the methods you need to use
-- you can specify the session or transaction level and easily combine more calls to the DB in a session or transaction with out having to nest the levels
+* no runtime errors if there is a missing session compared to using Slicks ThreadLocalSession
+* no (implicit session: Session) on all methods
+* an arguably clean way of separating the definition of the table in DB and the methods you need to use
+* you can specify the session or transaction level and easily combine more calls to the DB in a session or transaction with out having to nest the levels
 
 The cons:
-- you have this extra BusinessObjects object
-- you have to specify the session or transaction elsewhere
+* you have the extra BusinessObjects object
+* you have to specify the session or transaction elsewhere
