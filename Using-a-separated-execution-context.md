@@ -13,11 +13,7 @@ object Application extends Controller with SlickController {
 Then you can configure the slick thread pool in your application.conf file : 
 
 ```
-
-slick.execution-context {
-  timeout=1000
-  pollfutures=true
-  polldelay=10
+slick {
   execution-context {
     fork-join-executor {
       parallelism-factor = 20.0
