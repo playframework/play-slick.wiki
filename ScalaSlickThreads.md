@@ -15,11 +15,15 @@ object Application extends Controller with SlickController {
 Then you can configure the slick thread pool in your application.conf file : 
 
 ```
-slick {
-  execution-context {
-    fork-join-executor {
-      parallelism-factor = 20.0
-      parallelism-max = 200
+play {
+  akka {
+    actor {
+      slick-context = {
+        fork-join-executor {
+          parallelism-min = 300
+          parallelism-max = 300
+        }
+      }
     }
   }
 }
