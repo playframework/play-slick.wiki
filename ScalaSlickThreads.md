@@ -1,3 +1,5 @@
+##Using a separated execution context (thread pool)
+
 You may want to use a separated execution context to avoid blocking threads in the default thread pool.
 
 The only things you have to do is to use the SlickController trait with a SlickAction : 

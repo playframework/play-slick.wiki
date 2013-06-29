@@ -1,3 +1,5 @@
+##Keeping tables separated
+
 If you have multiple tables depending on each other you will want to add a layer that helps manage these dependencies. For example, imagine you have two tables called Decks and Details. A deck has details so you will typically have to extract details from decks at different places in your application. 
 
 
