@@ -1,4 +1,4 @@
-* [[Usage]]
+* [[PlaySlickUsage]]
 * Advanced concepts
     * [[PlaySlickDrivers]]
     * [[PlaySlickTables]]
