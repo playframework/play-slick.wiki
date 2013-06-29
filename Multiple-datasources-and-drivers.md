@@ -1,5 +1,3 @@
-##Multiple datasources and drivers
-
 You can load a different datasource than the default, using the DB name parameter :
 
 ```scala
