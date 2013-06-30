@@ -1,4 +1,4 @@
-* [[ScalaSlick]]
+* [[Usage | ScalaSlick]]
 * Advanced concepts
     * [[Using multiple drivers | ScalaSlickDrivers]]
     * [[Keeping tables separated | ScalaSlickTables]]
