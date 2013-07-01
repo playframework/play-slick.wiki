@@ -3,7 +3,7 @@
 You can load a different datasource than the default, using the DB name parameter :
 
 ```scala
-play.api.db.slick.DB("myOtherDb").withSession{ implicit session =>
+play.api.db.slick.DB("myOtherDb").withSession{ implicit session:Session =>
   Users.insert(User("fredrik","ekholdt"))
 }
 ```
@@ -12,7 +12,7 @@ But what about the driver configuration if "myOtherDb" needs another database dr
 When having multiple datasources and drivers it is recommended to use the cake pattern.
 Do not worry about the scary name it is quite easy.
 
-Hava look in the `samples` for an example of this or keep reading.
+Have a look in the `samples` for an example of this or keep reading.
 
 For each table you have, create a self-type of `play.api.db.slick.Profile` and import everything from the `profile` on your table:
 
@@ -38,7 +38,7 @@ package models
 import play.api.slick.DB
 object current {
   val db = DB("mydb")
-  val dao = new DAO(db.driver(play.api.Play.current))      
+  val dao = new DAO(db.driver)      
 } 
 ```
 This will load the "mydb" database configuration (datasource and driver) from application.conf
@@ -53,7 +53,7 @@ db.mydb.url="mysql://root:secret@localhost/myDatabase"
 If you just want the default database settings : 
 
 ```scala
-val dao = new DAO(DB.driver(play.api.Play.current))
+val dao = new DAO(play.api.slick.driver)
 ```
 
 In your `application.conf` you can now do: `slick.default="models.current.*"`
@@ -62,9 +62,9 @@ You can then use it like this:
 
 ```scala
 import current._
-import current.simple._
+import play.api.slick.simple._
 
-DB.withSession{ implicit session => 
+DB.withSession{ implicit session:Session => 
    Query(Users).list
 }
 ```
@@ -83,7 +83,7 @@ class DBSpec extends Specification {
   "DB" should {
 
    "my test" in new WithApplication(FakeApplication(additionalConfiguration = inMemoryDatabase())) {
-        play.api.db.slick.DB.withSession{ implicit session =>
+        play.api.db.slick.DB.withSession{ implicit session:Session =>
           //...
       }
     }
@@ -99,7 +99,7 @@ Off course, you can also use the default datasource :
 
 ```scala
 "default ds" in new WithApplication {
-    play.api.db.slick.DB.withSession{ implicit session =>
+    play.api.db.slick.DB.withSession{ implicit session:Session =>
       //
 }
 ```
@@ -108,7 +108,7 @@ Or a specific one :
 
 ```scala
 "specific ds" in new WithApplication {
-  play.api.db.slick.DB("specific").withSession{ implicit session =>
+  play.api.db.slick.DB("specific").withSession{ implicit session:Session =>
     //
 }
 ```
