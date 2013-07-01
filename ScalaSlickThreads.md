@@ -2,11 +2,10 @@
 
 You may want to use a separated execution context to avoid blocking threads in the default thread pool.
 
-The only things you have to do is to use the SlickController trait with a SlickAction : 
-
 ```scala
-object Application extends Controller with SlickController { 
-  def list(page: Int, orderBy: Int, filter: String) = SlickAction {
+import play.api.db.slick._
+object Application extends Controller{ 
+  def list(page: Int, orderBy: Int, filter: String) = DBAction {
     ...
   }
 }
