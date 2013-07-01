@@ -13,9 +13,9 @@ The DB wrapper is just a thin wrapper that uses Slicks Database classes with dat
 This is an example usage:
   
 ```scala
-import play.api.db.slick.Config.driver.simple._
+import play.api.db.slick.driver.simple._
 
-play.api.db.slick.DB.withSession{ implicit session =>
+play.api.db.slick.DB.withSession{ implicit session:Session =>
   Users.insert(User("fredrik","ekholdt"))
 }
 ```
@@ -23,9 +23,9 @@ play.api.db.slick.DB.withSession{ implicit session =>
 Or transactionally:
 
 ```scala
-import play.api.db.slick.Config.driver.simple._
+import play.api.db.slick.driver.simple._
 
-play.api.db.slick.DB.withTransaction{ implicit session =>
+play.api.db.slick.DB.withTransaction{ implicit session:Session =>
   val list = Query(Users).filter(name === "fredrik")
   val updatedUsers = update(list)
   Users.insertAll(updatedUsers)
@@ -33,7 +33,7 @@ play.api.db.slick.DB.withTransaction{ implicit session =>
 ```
 
 
-Using `import play.api.db.slick.Config.driver.simple._` will import the driver defing with the key `db.default.driver` in application.conf, or the one set by the test helpers in test mode (see test section for more information).
+Using `import play.api.db.slick.driver.simple._` will import the driver defing with the key `db.default.driver` in application.conf, or the one set by the test helpers in test mode (see test section for more information).
 
 Here is a configuration example for the default database : 
 
