@@ -49,7 +49,7 @@ On usage you will only have to import Bridges._ and you can use the methods as n
 ```scala
 import dal.Bridges._
 
-DB.withSession{ implicit session => //or withTransaction if there are multiple operations
+DB.withSession{ implicit session: Session => //or withTransaction if there are multiple operations
   val details = Decks.getDetails(id)
 }
 
