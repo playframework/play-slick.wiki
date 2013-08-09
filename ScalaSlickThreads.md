@@ -5,7 +5,7 @@ You may want to use a separated execution context to avoid blocking threads in t
 ```scala
 import play.api.db.slick._
 object Application extends Controller{ 
-  def list(page: Int, orderBy: Int, filter: String) = DBAction {
+  def list(page: Int, orderBy: Int, filter: String) = DBAction { implicit rs =>
     ...
   }
 }
