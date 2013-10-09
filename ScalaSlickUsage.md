@@ -1,3 +1,20 @@
+##DBAction
+
+Use the DBAction in lieu of Action when you need an implicit Session in your controller.
+The DBAction is predicated, meaning that it returns an error if the amount of requests are higher than a threshold. This means that your users will get an error when traffic is too high, instead of taking down the whole system. 
+
+Usage:
+```scala
+def index(name: String) = DBAction { implicit rs =>
+  val users  = Query(Users).filter(name === name)
+  Ok(views.html.index(users.list))
+}
+```
+
+If you find yourself in need of combining the DBAction, consider using the DB wrapper directly instead.
+
+It is also possible to extend the DefaultDBAction or PredicatedDBAction to customise behaviour. The source code contains more descriptions of how to do this: https://github.com/freekh/play-slick/blob/master/src/main/scala/play/api/db/slick/DBAction.scala#L16
+
 ##DDL plugin
 
 In order to enable DDL schema generation you must specify the packages or classes you want to have in the `application.conf` file:
@@ -5,6 +22,7 @@ In order to enable DDL schema generation you must specify the packages or classe
 It follows the same format as the Ebean plugin: `slick.default="models.*"` means all Tables in the models package should be run on the default database.
 
 It is possible to specify individual objects like: `slick.default="models.Users,models.Settings"`
+
 
 ##DB wrapper
 
@@ -45,4 +63,3 @@ db.default.password=""
 ```
 
 If you need to use more than one database driver per mode (run or test), please read the [Using multiple drivers](https://github.com/freekh/play-slick/wiki/ScalaSlickDrivers)!
-
