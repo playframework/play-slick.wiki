@@ -35,7 +35,7 @@ Whenever you need to use your database you just new up your DAO and import every
 ```scala
 package models
 
-import play.api.slick.DB
+import play.api.db.slick.DB
 object current {
   val db = DB("mydb")
   val dao = new DAO(db.driver)      
