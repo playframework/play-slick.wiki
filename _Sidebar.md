@@ -1,4 +1,4 @@
-* [[Usage | ScalaSlickUsage]]
+* [[Usage]]
 * [[Resources]]
 * Advanced concepts
     * [[Using multiple drivers | ScalaSlickDrivers]]
