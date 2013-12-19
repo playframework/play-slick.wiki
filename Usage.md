@@ -51,7 +51,7 @@ play.api.db.slick.DB.withTransaction{ implicit session:Session =>
 ```
 
 
-Using `import play.api.db.slick.Config.driver.simple._` will import the driver defing with the key `db.default.driver` in application.conf, or the one set by the test helpers in test mode (see test section for more information).
+Using `import play.api.db.slick.Config.driver.simple._` will import the driver defined by the `db.default.driver` key in application.conf, or the one set by the test helpers in test mode (see test section for more information).
 
 Here is a configuration example for the default database : 
 
