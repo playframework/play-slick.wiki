@@ -135,4 +135,4 @@ db.default.driver=com.microsoft.sqlserver.jdbc.SQLServerDriver
 libraryDependencies += "com.typesafe.slick" %% "slick-extensions" % "2.0.1"
 ```
 
-Of course, replace the driver from the example above by the river you need.
+Note : Of course, replace the driver from the example above by the driver you need.
