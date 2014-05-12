@@ -112,3 +112,14 @@ Or a specific one :
     //
 }
 ```
+
+### Non free JDBC drivers
+
+If you need to use non free JDBC drivers, or drivers not provided by the Slick distribution, you can extend the default driver list by adding this in your `application.conf` file :
+
+```
+db.default.slickdriver=com.typesafe.slick.driver.ms.SQLServerDriver
+db.default.driver=com.microsoft.sqlserver.jdbc.SQLServerDriver
+```
+
+Of course, replace the driver from the example above by the river you need
