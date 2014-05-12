@@ -1,4 +1,6 @@
-##Multiple datasources and drivers
+## Advanced drivers configuration
+
+### Multiple datasources and drivers
 
 You can load a different datasource than the default, using the DB name parameter :
 
@@ -71,7 +73,7 @@ DB.withSession{ implicit session:Session =>
 
 Pweeh, there are a certain amount of lines of code there, but works great and scales along with the life cycle of your app: from the start, when you need tests, when you change the DB, ...
 
-##Writing tests
+### Writing tests
 
 To use a test datasource, you can use the `inMemoryDatabase` helper : 
 
