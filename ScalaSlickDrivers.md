@@ -117,7 +117,7 @@ Or a specific one :
 
 ### Non free JDBC drivers
 
-If you need to use JDBC drivers for Oracle, DB2 or SQLServer, you can use the [Slick Extension](http://slick.typesafe.com/doc/2.0.0-RC1/extensions.html).
+If you need to use JDBC drivers for Oracle, DB2 or SQLServer, you can use the [slick-extensions](http://slick.typesafe.com/doc/2.0.0-RC1/extensions.html).
 
 To integrate this extensions into play-slick, you need to : 
 
