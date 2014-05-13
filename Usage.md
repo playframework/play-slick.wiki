@@ -13,7 +13,7 @@ def index(name: String) = DBAction { implicit rs =>
 
 If you find yourself in need of combining the DBAction, consider using the DB wrapper directly instead.
 
-It is also possible to extend the DefaultDBAction or PredicatedDBAction to customise behaviour. The source code contains more descriptions of how to do this: https://github.com/freekh/play-slick/blob/master/src/main/scala/play/api/db/slick/DBAction.scala#L16
+It is also possible to extend the DefaultDBAction or PredicatedDBAction to customise behaviour. The source code contains more descriptions of how to do this: https://github.com/playframework/play-slick/blob/master/code/src/main/scala/play/api/db/slick/DBAction.scala#L16
 
 ##DDL plugin
 
