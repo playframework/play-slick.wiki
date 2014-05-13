@@ -11,6 +11,8 @@ def index(name: String) = DBAction { implicit rs =>
 }
 ```
 
+Note : rs contains the Play request and the Slick session.
+You can access to the Play request via `rs.request` and to the Slick session via `rs.dbSession`.
 If you find yourself in need of combining the DBAction, consider using the DB wrapper directly instead.
 
 It is also possible to extend the DefaultDBAction or PredicatedDBAction to customise behaviour. The source code contains more descriptions of how to do this: https://github.com/playframework/play-slick/blob/master/code/src/main/scala/play/api/db/slick/DBAction.scala#L16
@@ -33,7 +35,7 @@ This is an example usage:
 ```scala
 import play.api.db.slick.Config.driver.simple._
 
-play.api.db.slick.DB.withSession{ implicit session:Session =>
+play.api.db.slick.DB.withSession{ implicit rs =>
   Users.insert(User("fredrik","ekholdt"))
 }
 ```
@@ -43,7 +45,7 @@ Or transactionally:
 ```scala
 import play.api.db.slick.Config.driver.simple._
 
-play.api.db.slick.DB.withTransaction{ implicit session:Session =>
+play.api.db.slick.DB.withTransaction{ implicit rs =>
   val list = Query(Users).filter(name === "fredrik")
   val updatedUsers = update(list)
   Users.insertAll(updatedUsers)
