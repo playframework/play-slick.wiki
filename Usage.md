@@ -35,7 +35,7 @@ This is an example usage:
 ```scala
 import play.api.db.slick.Config.driver.simple._
 
-play.api.db.slick.DB.withSession{ implicit rs =>
+play.api.db.slick.DB.withSession{ implicit session =>
   Users.insert(User("fredrik","ekholdt"))
 }
 ```
@@ -45,7 +45,7 @@ Or transactionally:
 ```scala
 import play.api.db.slick.Config.driver.simple._
 
-play.api.db.slick.DB.withTransaction{ implicit rs =>
+play.api.db.slick.DB.withTransaction{ implicit session =>
   val list = Query(Users).filter(name === "fredrik")
   val updatedUsers = update(list)
   Users.insertAll(updatedUsers)
