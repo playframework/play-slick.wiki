@@ -5,7 +5,7 @@
 You can load a different datasource than the default, using the DB name parameter :
 
 ```scala
-play.api.db.slick.DB("myOtherDb").withSession{ implicit session:Session =>
+play.api.db.slick.DB("myOtherDb").withSession{ implicit rs =>
   Users.insert(User("fredrik","ekholdt"))
 }
 ```
@@ -66,7 +66,7 @@ You can then use it like this:
 import current._
 import play.api.slick.simple._
 
-DB.withSession{ implicit session:Session => 
+DB.withSession{ implicit rs => 
    Query(Users).list
 }
 ```
@@ -85,7 +85,7 @@ class DBSpec extends Specification {
   "DB" should {
 
    "my test" in new WithApplication(FakeApplication(additionalConfiguration = inMemoryDatabase())) {
-        play.api.db.slick.DB.withSession{ implicit session:Session =>
+        play.api.db.slick.DB.withSession{ implicit rs =>
           //...
       }
     }
@@ -101,7 +101,7 @@ Off course, you can also use the default datasource :
 
 ```scala
 "default ds" in new WithApplication {
-    play.api.db.slick.DB.withSession{ implicit session:Session =>
+    play.api.db.slick.DB.withSession{ implicit rs =>
       //
 }
 ```
@@ -110,7 +110,7 @@ Or a specific one :
 
 ```scala
 "specific ds" in new WithApplication {
-  play.api.db.slick.DB("specific").withSession{ implicit session:Session =>
+  play.api.db.slick.DB("specific").withSession{ implicit rs =>
     //
 }
 ```
