@@ -1,3 +1,11 @@
+##Introduction
+
+The 'play-sick' plugin makes Slick a first-class citizen of Play 2.x.
+
+play-sick code samples are available at https://github.com/playframework/play-slick/tree/master/samples
+
+Also see [[Resources]] for more information.
+
 ##DBAction
 
 Use the DBAction in lieu of Action when you need an implicit Session in your controller.
