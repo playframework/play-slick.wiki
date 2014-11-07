@@ -1,8 +1,8 @@
 ##Introduction
 
-The 'play-sick' plugin makes Slick a first-class citizen of Play 2.x.
+The 'play-slick' plugin makes Slick a first-class citizen of Play 2.x.
 
-play-sick code samples are available at https://github.com/playframework/play-slick/tree/master/samples
+play-slick code samples are available at https://github.com/playframework/play-slick/tree/master/samples
 
 Also see [[Resources]] for more information.
 
