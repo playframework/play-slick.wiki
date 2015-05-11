@@ -1,1 +1,1 @@
-Play-Slick documentation can be found here : https://www.playframework.com/documentation/latest/PlaySlick
+Welcome to the Play-Slick Wiki
